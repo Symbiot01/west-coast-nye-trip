@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top 3 Chronological Visual Plans — Dec 28 Night West Coast Trip</title>
+<style>
+  :root { --bg:#0b1120; --card:#162032; --card2:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --green:#34d399; --amber:#fbbf24; --pink:#f472b6; --border:#2b3a55; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  .wrap { max-width:1240px; margin:0 auto; padding:24px 18px 64px; }
+  h1 { margin:0 0 6px; font-size:1.9rem; color:#fff; }
+  .lead { color:var(--muted); margin-bottom:18px; font-size:0.95rem; }
+  .comp-table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; margin-bottom:22px; font-size:0.88rem; border:1px solid var(--border); }
+  .comp-table th, .comp-table td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); }
+  .comp-table th { background:#1e293b; color:var(--accent); font-weight:700; }
+  .tabs { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; position:sticky; top:0; background:rgba(11,17,32,0.95); padding:10px 0; z-index:20; backdrop-filter:blur(6px); }
+  .tab-btn { background:var(--card2); color:var(--text); border:1px solid var(--border); padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:600; font-size:0.9rem; }
+  .tab-btn.active { background:var(--accent); color:#0b1120; border-color:var(--accent); }
+  .plan-panel { display:none; }
+  .plan-panel.active { display:block; }
+  .plan-hero { background:linear-gradient(135deg,#162032,#172554); border:1px solid var(--accent); border-radius:14px; padding:20px; margin-bottom:24px; }
+  .pbadge { display:inline-block; background:rgba(52,211,153,0.15); color:var(--green); border:1px solid var(--green); padding:3px 10px; border-radius:999px; font-size:0.75rem; font-weight:700; margin-bottom:8px; }
+  .plan-hero h2 { margin:0 0 6px; color:#fff; font-size:1.4rem; }
+  .psub { margin:0 0 16px; color:#cbd5e1; font-size:0.92rem; }
+  .pkpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; }
+  .pkpi { background:rgba(11,17,32,0.75); border:1px solid var(--border); border-radius:10px; padding:11px; }
+  .pkpi .k { font-size:0.75rem; color:var(--muted); }
+  .pkpi .v { font-size:1.2rem; font-weight:700; color:var(--green); margin:2px 0; }
+  .pkpi.gold .v { color:var(--amber); font-size:1.35rem; }
+  .sec-h { color:var(--accent); font-size:1.2rem; margin:26px 0 12px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+  .stays-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:16px; }
+  .stay-card { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  .stay-photos { display:grid; grid-template-columns:1fr 1fr; gap:2px; height:180px; background:#090d16; }
+  .stay-photos img { width:100%; height:180px; object-fit:cover; display:block; }
+  .stay-info { padding:14px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .stay-role { font-size:0.75rem; font-weight:700; color:var(--amber); letter-spacing:0.04em; }
+  .stay-name { font-size:1.08rem; font-weight:700; color:#fff; }
+  .stay-meta { font-size:0.86rem; color:var(--green); }
+  .stay-notes { font-size:0.84rem; color:#cbd5e1; }
+  .stay-links { margin-top:auto; padding-top:6px; font-size:0.86rem; }
+  .stay-links a { color:var(--accent); font-weight:600; text-decoration:none; }
+  .days-grid { display:grid; gap:16px; }
+  .day-card { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:12px; padding:16px; }
+  .day-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
+  .day-name { font-weight:700; color:var(--amber); font-size:0.9rem; }
+  .day-tag { background:var(--card2); border:1px solid var(--border); padding:2px 8px; border-radius:999px; font-size:0.72rem; color:var(--accent); font-weight:700; }
+  .day-title { font-size:1.12rem; font-weight:700; color:#fff; margin-bottom:12px; }
+  .tl-list { display:grid; gap:12px; }
+  .tl-item { display:flex; gap:14px; background:rgba(11,17,32,0.55); border:1px solid var(--border); border-radius:10px; padding:10px; align-items:flex-start; }
+  .stop-img { width:170px; height:112px; object-fit:cover; border-radius:8px; flex-shrink:0; }
+  .tl-body { flex:1; }
+  .tl-top { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:4px; }
+  .time { font-size:0.8rem; font-weight:700; color:var(--green); }
+  .chip-link { background:rgba(56,189,248,0.14); color:var(--accent); border:1px solid var(--accent); padding:2px 8px; border-radius:6px; font-size:0.76rem; text-decoration:none; font-weight:600; }
+  .chip-info { background:var(--card2); color:#cbd5e1; padding:2px 8px; border-radius:6px; font-size:0.76rem; }
+  .tl-title { font-weight:700; color:#fff; font-size:0.96rem; margin-bottom:3px; }
+  .tl-desc { font-size:0.85rem; color:#cbd5e1; }
+  .log-box { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-top:26px; }
+  .lcard { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; font-size:0.86rem; color:#cbd5e1; }
+  .lcard h4 { margin:0 0 8px; color:var(--amber); }
+  .lcard a { color:var(--accent); }
+  @media (max-width:680px) { .tl-item { flex-direction:column; } .stop-img { width:100%; height:170px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Top 3 Visual Chronological Plans — Dec 28 Night Trip</h1>
+  <div class="lead">6 People • Night AC Buses Both Ways • Single-Hub Scooties (Honnavar) • All Rides ≤ 2 hrs • Scuba, Kayaking & Kudle NYE Included</div>
+
+  <table class="comp-table">
+    <thead>
+      <tr><th>Plan</th><th>Base 1 (Honnavar)</th><th>Base 2 (Switch)</th><th>All-In / Person</th><th>Max Scooty Leg</th><th>Highlight</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Plan 1</strong></td><td>Shridevi Residency (1N)</td><td>Your Perfect Home 3BR Bungalow (3N)</td><td><strong>₹16,492</strong></td><td>117 min (≤ 2h)</td><td>Lowest cost + 3BR Duplex + Bag-Free NYE</td></tr>
+      <tr><td><strong>Plan 2</strong></td><td>TripThrill Bidara Pool Villa (2N)</td><td>Soukhya Riverside 5.0★ Home (2N)</td><td><strong>₹19,563</strong></td><td><strong>58 min</strong></td><td>Shortest rides (27m switch & return!)</td></tr>
+      <tr><td><strong>Plan 3</strong></td><td>TripThrill Bidara Pool Villa (2N)</td><td>Your Perfect Home 3BR Bungalow (2N)</td><td><strong>₹18,671</strong></td><td>117 min (≤ 2h)</td><td>Combines Pool Villa + 3BR Duplex</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tabs"><button class="tab-btn active" data-target="plan1">Plan 1: Hotel + 3BR Bungalow (~₹16,492/pp)</button><button class="tab-btn " data-target="plan2">Plan 2: Pool Villa + 5.0★ Riverside House (₹19,563/pp)</button><button class="tab-btn " data-target="plan3">Plan 3: Pool Villa + 3BR Duplex Bungalow (~₹18,671/pp)</button></div>
+  
+    <section class="plan-panel active" id="plan1">
+      <div class="plan-hero">
+        <span class="pbadge">BEST VALUE + BAG-FREE NYE</span>
+        <h2>Plan 1 — Shridevi Residency (1N) + Your Perfect Home 3BR Duplex Bungalow (3N)</h2>
+        <p class="psub">Lowest all-in cost with the 3BR Karwar Duplex Bungalow • Dec 30 switch leaves NYE 100% bag-free</p>
+        <div class="pkpis">
+          <div class="pkpi gold"><div class="k">All-In Per Person (incl. ₹4.6k food)</div><div class="v">₹16,492</div><div class="k">₹98,951 for 6</div></div>
+          <div class="pkpi"><div class="k">Accommodation</div><div class="v">₹911/pp/day</div><div class="k">₹21,869 total</div></div>
+          <div class="pkpi"><div class="k">Night AC Buses</div><div class="v">₹2,811/pp</div><div class="k">₹16,866 total</div></div>
+          <div class="pkpi"><div class="k">3 Scooties + Fuel</div><div class="v">₹8,080</div><div class="k">Max leg: 117 min (≤ 2h)</div></div>
+          <div class="pkpi"><div class="k">Scuba + Kayak + Entry</div><div class="v">₹27,744</div><div class="k">Switch: Wed, Dec 30 (Honnavar → Karwar ~90m)</div></div>
+        </div>
+      </div>
+
+      <h3 class="sec-h">Your 2 Stays (1 Switch)</h3>
+      <div class="stays-row">
+        <div class="stay-card">
+          <div class="stay-photos"><img src="photos/tv_spl_s_14.jpg" alt="Shridevi Residency (Honnavar)"><img src="photos/ab_mur27_4_1.png" alt="Shridevi Residency (Honnavar)"></div>
+          <div class="stay-info">
+            <div class="stay-role">BASE 1 • Dec 29 – Dec 30 (1 Night)</div>
+            <div class="stay-name">Shridevi Residency (Honnavar)</div>
+            <div class="stay-meta">Independent Hotel (2 Rooms / 3-Bed Family Room) • <strong>₹4,649 total (₹775/pp/d) on Trivago • ₹5,500 on Airbnb</strong></div>
+            <div class="stay-notes">Modern 4-storey hotel on NH-66 with elevator, marble reception, and clean AC rooms. Zero homestay hassle.</div>
+            <div class="stay-links"><a href="https://www.trivago.in/en-IN/lm/hotels-kumta-india?search=200-426235;addr-Honnavar,%20Karnataka,%20India;coord-14.278926,74.446846;dr-20261229-20261230;drs-40;ds-20000;rc-1-6;so-5" target="_blank">Open Stay Listing ↗</a> • <a href="https://www.airbnb.co.in/rooms/1686718585115634956?adults=6&check_in=2026-12-28&check_out=2026-12-31" target="_blank">Airbnb 3-Bed Family Room</a></div>
+          </div>
+        </div>
+        <div class="stay-card">
+          <div class="stay-photos"><img src="photos/ab_ank_21.jpg" alt="Your Perfect Home Away From Home (Karwar)"><img src="photos/ab_ank_21_2.jpg" alt="Your Perfect Home Away From Home (Karwar)"></div>
+          <div class="stay-info">
+            <div class="stay-role">BASE 2 • Dec 30 – Jan 2 (3 Nights)</div>
+            <div class="stay-name">Your Perfect Home Away From Home (Karwar)</div>
+            <div class="stay-meta">3BR Duplex Bungalow (Entire Home) • <strong>₹17,220 total (₹957/pp/d)</strong></div>
+            <div class="stay-notes">Spacious double-height 3BR duplex bungalow with mezzanine wooden railing & granite floors (7 min to Karwar beach, 2 km to NH-66).</div>
+            <div class="stay-links"><a href="https://www.airbnb.co.in/rooms/1373976782922608586" target="_blank">Open Stay Listing ↗</a></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sec-h">Chronological Visual Itinerary</h3>
+      <div class="days-grid">
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Mon, Dec 28 (Night)</span><span class="day-tag">TRANSIT</span></div>
+          <div class="day-title">Overnight AC Bus: Bengaluru → Honnavar</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">21:30</span> <a class="chip-link" href="https://www.abhibus.com/bus_search/Bengaluru/7/Honnavar/1594/28-12-2026/O" target="_blank">Book KSRTC Airavat (₹1,050/pp) ↗</a></div>
+                <div class="tl-title">Assemble & Board KSRTC 2201BNGGKN Airavat Volvo AC</div>
+                <div class="tl-desc">Board at Kempegowda BS T2 (22:01), Yeshwantpur Govardhan Theatre (22:20), Goraguntepalya (22:25), or Jalahalli Cross (22:30). Overnight AC semi-sleeper.</div>
+              </div>
+            </div></div>
+        </div>
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Tue, Dec 29 (Day 1)</span><span class="day-tag">HONNAVAR</span></div>
+          <div class="day-title">Scooty Pickup, Apsarakonda Waterfalls & Sharavati Mangrove Kayaking</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              <img class="stop-img" src="photos/tv_spl_s_14.jpg" alt="Honnavar Bus Stand Arrival & 3-Scooty Pickup + Bag Drop">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">06:00 – 07:15</span> <a class="chip-link" href="https://sukuto.com/search/" target="_blank">Sukuto Honnavar (₹500/day) ↗</a></div>
+                <div class="tl-title">Honnavar Bus Stand Arrival & 3-Scooty Pickup + Bag Drop</div>
+                <div class="tl-desc">Pick up 3 scooties right at Honnavar Bus Stand (Sukuto ₹500/day, G.K. WhizWheel +91 86609 89586, Veeru +91 90199 00124). Drop bags at Shridevi Residency (~8 min). Carry original DL + Aadhaar & 6 helmets.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/apsarakonda.jpg" alt="Apsarakonda Waterfalls & Arabian Sea Viewpoint">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">09:30 – 11:30</span> <a class="chip-link" href="https://www.google.com/maps/dir/Honnavar,+Karnataka/Apsarakonda+Waterfalls,+Karnataka/" target="_blank">13 min (7.6 km) Ride ↗</a></div>
+                <div class="tl-title">Apsarakonda Waterfalls & Arabian Sea Viewpoint</div>
+                <div class="tl-desc">Short green waterfall & hillside garden overlooking the Arabian Sea. Return to Shridevi Residency at 12:00 for check-in & lunch.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/sharavati_kayak.jpg" alt="Sharavati Kandla Mangrove Boardwalk & Golden-Hour Kayaking">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">15:15 – 17:45</span> <a class="chip-link" href="https://www.google.com/maps/dir/Honnavar,+Karnataka/Sharavati+Kandla+Mangrove+Boardwalk,+Honnavar,+Karnataka/" target="_blank">5 min (3.3 km) Ride ↗</a></div>
+                <div class="tl-title">Sharavati Kandla Mangrove Boardwalk & Golden-Hour Kayaking</div>
+                <div class="tl-desc">Walk the mangrove boardwalk (₹10–20 entry) + 1-hour backwater kayaking (~₹350/pp). Strict zero-alcohol rule before/during kayaking.</div>
+              </div>
+            </div></div>
+        </div>
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Wed, Dec 30 (Day 2)</span><span class="day-tag">SWITCH DAY ≤ 2H</span></div>
+          <div class="day-title">Netrani Island Scuba Diving, Murudeshwar & Hotel Switch to Karwar</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/netrani_scuba.jpg" alt="Netrani Island Scuba Diving (07:30 AM Batch)">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">06:30 – 13:00</span> <a class="chip-link" href="https://www.google.com/maps/dir/Honnavar,+Karnataka/Murudeshwar,+Karnataka/" target="_blank">34 min (26.6 km) Ride ↗</a></div>
+                <div class="tl-title">Netrani Island Scuba Diving (07:30 AM Batch)</div>
+                <div class="tl-desc">Ride to Murudeshwar Temple Rd by 07:30 AM. ~₹3,499/pp all-in (boat, gear, instructor, underwater photos/videos). Carry Govt ID with address.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/murudeshwar.jpg" alt="Murudeshwar Temple, Raja Gopura & Beach">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">13:30 – 16:30</span> </div>
+                <div class="tl-title">Murudeshwar Temple, Raja Gopura & Beach</div>
+                <div class="tl-desc">Coastal lunch, giant Shiva statue, and beach walk.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <img class="stop-img" src="photos/ab_ank_21.jpg" alt="1 Hotel Switch: Honnavar → Your Perfect Home (Karwar)">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">16:30 – 18:30</span> <a class="chip-link" href="https://www.airbnb.co.in/rooms/1373976782922608586" target="_blank">~90 min NH-66 Ride (≤ 2h) ↗</a></div>
+                <div class="tl-title">1 Hotel Switch: Honnavar → Your Perfect Home (Karwar)</div>
+                <div class="tl-desc">Pick up bags in Honnavar and ride straight up NH-66 to your 3BR Duplex Bungalow in Karwar. Settle in for 3 nights—NYE tomorrow is completely bag-free!</div>
+              </div>
+            </div></div>
+        </div>
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Thu, Dec 31 (Day 3)</span><span class="day-tag">NYE PARTY</span></div>
+          <div class="day-title">Om Beach, Namaste Cafe Sunset & Kudle Beach NYE Celebration</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/om_beach.jpg" alt="Om Beach & Namaste Cafe Sunset Drinks">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">15:00 – 18:30</span> <a class="chip-link" href="https://www.google.com/maps/dir/Karwar,+Karnataka/Om+Beach,+Gokarna,+Karnataka/" target="_blank">76 min (47.5 km) Ride ↗</a></div>
+                <div class="tl-title">Om Beach & Namaste Cafe Sunset Drinks</div>
+                <div class="tl-desc">Leisurely morning at the Karwar duplex, then ride to Om Beach for swimming and sunset seafood/beers at Namaste Cafe.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/kudle_nye.jpg" alt="Kudle Beach New Year's Eve Celebration">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">19:00 – 01:00</span> </div>
+                <div class="tl-title">Kudle Beach New Year's Eve Celebration</div>
+                <div class="tl-desc">Beachfront shacks, bonfires, DJs, booze & midnight fireworks on the sand. Park scooties early; use designated sober riders or a local cab back to Karwar (76 min).</div>
+              </div>
+            </div></div>
+        </div>
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Fri, Jan 1 (Day 4)</span><span class="day-tag">JUNGLE & FALLS</span></div>
+          <div class="day-title">Yana Caves Limestone Spires & Vibhuthi Falls Swim</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/yana_caves.jpg" alt="Yana Caves Rainforest Trek">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">10:00 – 13:30</span> <a class="chip-link" href="https://www.google.com/maps/dir/Gokarna+Kudle+Beach,+15,+Dandebagh,+Gokarna,+Karnataka,+India/Yana+Caves/data=!4m14!4m13!1m5!1m1!19sChIJyW44X9GDvjsR2Pw2HgjloZw!2m2!1d74.3135985!2d14.5437315!1m5!1m1!19sChIJWx9dATmfvjsR8Yewg-XQX0k!2m2!1d74.5665479!2d14.589709399999998!3e0" target="_blank">117 min from Karwar (≤ 2h) ↗</a></div>
+                <div class="tl-title">Yana Caves Rainforest Trek</div>
+                <div class="tl-desc">Massive black karst limestone spires in dense forest. Avoid Mattalli Rd closure detour. Exit forest before 16:30 daylight.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/vibhuthi_falls.jpg" alt="Vibhuthi Falls Natural Pool Swim">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">13:30 – 15:45</span> <span class="chip-info">21 min (9.4 km) from Yana</span></div>
+                <div class="tl-title">Vibhuthi Falls Natural Pool Swim</div>
+                <div class="tl-desc">Multi-level jungle waterfall with natural swimming pools before riding back to Karwar.</div>
+              </div>
+            </div></div>
+        </div>
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Sat, Jan 2 (Return)</span><span class="day-tag">RETURN</span></div>
+          <div class="day-title">Return Scooties in Honnavar & Night AC Sleeper to Bengaluru</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">11:00 – 19:30</span> <a class="chip-link" href="https://www.abhibus.com/bus_search/Honnavar/1594/Bengaluru/7/02-01-2027/O" target="_blank">Seabird AC Sleeper (₹1,761/pp) ↗</a></div>
+                <div class="tl-title">Checkout Karwar → Ride to Honnavar Bus Stand</div>
+                <div class="tl-desc">Relaxed coastal afternoon, ride Karwar → Honnavar (~90 min, ≤ 2h), return 3 scooties by 19:30 & collect deposit. Board 22:00 Seabird AC Sleeper → arrive Bengaluru 07:00 AM Jan 3.</div>
+              </div>
+            </div></div>
+        </div></div>
+    </section>
+    <section class="plan-panel " id="plan2">
+      <div class="plan-hero">
+        <span class="pbadge">SHORTEST RIDES (MAX 58 MIN)</span>
+        <h2>Plan 2 — TripThrill Bidara Pool Villa (2N) + Soukhya Riverside 5.0★ Home (2N)</h2>
+        <p class="psub">Verified CMB_36839 • Zero long rides: 27-min hotel switch, 51-min NYE, 27-min scooty return</p>
+        <div class="pkpis">
+          <div class="pkpi gold"><div class="k">All-In Per Person (incl. ₹4.6k food)</div><div class="v">₹19,563</div><div class="k">₹1,17,376 for 6</div></div>
+          <div class="pkpi"><div class="k">Accommodation</div><div class="v">₹1,545/pp/day</div><div class="k">₹37,086 total</div></div>
+          <div class="pkpi"><div class="k">Night AC Buses</div><div class="v">₹2,811/pp</div><div class="k">₹16,866 total</div></div>
+          <div class="pkpi"><div class="k">3 Scooties + Fuel</div><div class="v">₹8,080</div><div class="k">Max leg: 58 min (≤ 1h!)</div></div>
+          <div class="pkpi"><div class="k">Scuba + Kayak + Entry</div><div class="v">₹27,744</div><div class="k">Switch: Thu, Dec 31 (Honnavar → Kumta 27m)</div></div>
+        </div>
+      </div>
+
+      <h3 class="sec-h">Your 2 Stays (1 Switch)</h3>
+      <div class="stays-row">
+        <div class="stay-card">
+          <div class="stay-photos"><img src="photos/ab_mur27_8_1.png" alt="TripThrill Bidara Homestay - Mudala Mane Villa (Honnavar)"><img src="photos/ab_mur27_8_2.png" alt="TripThrill Bidara Homestay - Mudala Mane Villa (Honnavar)"></div>
+          <div class="stay-info">
+            <div class="stay-role">BASE 1 • Dec 29 – Dec 31 (2 Nights)</div>
+            <div class="stay-name">TripThrill Bidara Homestay - Mudala Mane Villa (Honnavar)</div>
+            <div class="stay-meta">Coastal Villa with Outdoor Swimming Pool • <strong>₹20,256 total (₹1,688/pp/d)</strong></div>
+            <div class="stay-notes">Mangalore-tiled coastal farmhouse with outdoor pool in palm greenery (2 km from Mangrove Boardwalk). Caveat: no reviews yet, no AC/WiFi listed.</div>
+            <div class="stay-links"><a href="https://www.airbnb.co.in/rooms/665533379971953292?adults=6&check_in=2026-12-28&check_out=2027-01-02" target="_blank">Open Stay Listing ↗</a></div>
+          </div>
+        </div>
+        <div class="stay-card">
+          <div class="stay-photos"><img src="photos/ab_ank_18.jpg" alt="Soukhya Riverside Homestay (Kumta Midpoint)"><img src="photos/ab_ank_18_2.jpg" alt="Soukhya Riverside Homestay (Kumta Midpoint)"></div>
+          <div class="stay-info">
+            <div class="stay-role">BASE 2 • Dec 31 – Jan 2 (2 Nights)</div>
+            <div class="stay-name">Soukhya Riverside Homestay (Kumta Midpoint)</div>
+            <div class="stay-meta">Entire Home (5.0★ / 5 Reviews) • <strong>₹16,830 total (₹1,402/pp/d)</strong></div>
+            <div class="stay-notes">5.0★ rated village house by the Aghanashini river with garden plants & clean bedrooms—ultra-central between Honnavar, Gokarna & Yana.</div>
+            <div class="stay-links"><a href="https://www.airbnb.co.in/rooms/1626906535341173795" target="_blank">Open Stay Listing ↗</a></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sec-h">Chronological Visual Itinerary</h3>
+      <div class="days-grid">
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Mon, Dec 28 (Night)</span><span class="day-tag">TRANSIT</span></div>
+          <div class="day-title">Overnight AC Bus: Bengaluru → Honnavar</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">22:01</span> <a class="chip-link" href="https://www.abhibus.com/bus_search/Bengaluru/7/Honnavar/1594/28-12-2026/O" target="_blank">Book KSRTC Airavat (₹1,050/pp) ↗</a></div>
+                <div class="tl-title">KSRTC 2201BNGGKN Airavat Club Class Volvo AC</div>
+                <div class="tl-desc">Depart Bengaluru 22:01 (Yeshwantpur 22:20) → arrive Honnavara Bus Station 06:00 AM Dec 29.</div>
+              </div>
+            </div></div>
+        </div>
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Tue, Dec 29 (Day 1)</span><span class="day-tag">HONNAVAR</span></div>
+          <div class="day-title">Scooties, Pool Villa Bag Drop, Apsarakonda & Mangrove Kayaking</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              <img class="stop-img" src="photos/ab_mur27_8_1.png" alt="Honnavar Bus Stand 3-Scooty Pickup & Villa Bag Drop">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">06:30 – 07:30</span> <a class="chip-link" href="https://sukuto.com/search/" target="_blank">Sukuto / WhizWheel Honnavar ↗</a></div>
+                <div class="tl-title">Honnavar Bus Stand 3-Scooty Pickup & Villa Bag Drop</div>
+                <div class="tl-desc">Pick up 3 scooties at Honnavar Bus Stand (₹500/day) and drop bags at TripThrill Bidara Pool Villa (~10 min).</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/apsarakonda.jpg" alt="Apsarakonda Waterfalls & Sea Viewpoint">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">09:30 – 11:30</span> <span class="chip-info">13 min Ride</span></div>
+                <div class="tl-title">Apsarakonda Waterfalls & Sea Viewpoint</div>
+                <div class="tl-desc">Waterfall dip & coastal cliffs, then pool/lunch chill at the villa.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/sharavati_kayak.jpg" alt="Sharavati Kandla Mangrove Boardwalk & Kayaking">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">15:15 – 17:45</span> <span class="chip-info">5 min (2 km from Villa)</span></div>
+                <div class="tl-title">Sharavati Kandla Mangrove Boardwalk & Kayaking</div>
+                <div class="tl-desc">Golden-hour mangrove kayaking (~₹350/pp, zero-alcohol policy).</div>
+              </div>
+            </div></div>
+        </div>
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Wed, Dec 30 (Day 2)</span><span class="day-tag">SCUBA & TEMPLE</span></div>
+          <div class="day-title">Netrani Island Scuba Diving & Murudeshwar Sunset</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/netrani_scuba.jpg" alt="Netrani Island Scuba Diving (07:30 AM Batch)">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">06:30 – 13:00</span> <span class="chip-info">34 min Ride to Murudeshwar</span></div>
+                <div class="tl-title">Netrani Island Scuba Diving (07:30 AM Batch)</div>
+                <div class="tl-desc">~₹3,499/pp all-in with underwater photos/videos. Bring Govt ID.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/murudeshwar.jpg" alt="Murudeshwar Temple, Raja Gopura & Beach Sunset">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">13:30 – 18:00</span> <span class="chip-info">33 min Ride Back to Villa</span></div>
+                <div class="tl-title">Murudeshwar Temple, Raja Gopura & Beach Sunset</div>
+                <div class="tl-desc">Evening return to your Honnavar pool villa.</div>
+              </div>
+            </div></div>
+        </div>
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Thu, Dec 31 (Day 3)</span><span class="day-tag">27-MIN SWITCH + NYE</span></div>
+          <div class="day-title">27-Min Switch to Soukhya Riverside + Om Beach + Kudle NYE</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              <img class="stop-img" src="photos/ab_ank_18.jpg" alt="1 Hotel Switch: Honnavar → Soukhya Riverside (Kumta)">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">10:30 – 11:30</span> <a class="chip-link" href="https://www.airbnb.co.in/rooms/1626906535341173795" target="_blank">Only 27 min (20.4 km)! ↗</a></div>
+                <div class="tl-title">1 Hotel Switch: Honnavar → Soukhya Riverside (Kumta)</div>
+                <div class="tl-desc">Drop all 6 bags at Soukhya Riverside Homestay—shortest switch in any plan.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/om_beach.jpg" alt="Om Beach & Namaste Cafe Sunset">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">15:30 – 18:30</span> <span class="chip-info">~51 min Ride</span></div>
+                <div class="tl-title">Om Beach & Namaste Cafe Sunset</div>
+                <div class="tl-desc">Swim at Om Beach and sunset drinks/seafood at Namaste Cafe.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/kudle_nye.jpg" alt="Kudle Beach New Year's Eve Celebration">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">19:00 – 01:00</span> <span class="chip-info">~51 min Return Ride</span></div>
+                <div class="tl-title">Kudle Beach New Year's Eve Celebration</div>
+                <div class="tl-desc">Bonfires, shacks, music & midnight fireworks. Designate sober riders or take a cab back to Kumta.</div>
+              </div>
+            </div></div>
+        </div>
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Fri, Jan 1 (Day 4)</span><span class="day-tag">YANA & VIBHUTHI</span></div>
+          <div class="day-title">Yana Caves & Vibhuthi Falls (Under 1h Ride!)</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/yana_caves.jpg" alt="Yana Caves + Vibhuthi Falls Loop">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">10:00 – 15:30</span> <span class="chip-info">50 min from Kumta</span></div>
+                <div class="tl-title">Yana Caves + Vibhuthi Falls Loop</div>
+                <div class="tl-desc">Yana black limestone spires + 21-min hop to Vibhuthi Falls natural pools (exit forest before 16:30).</div>
+              </div>
+            </div></div>
+        </div>
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Sat, Jan 2 (Return)</span><span class="day-tag">RETURN</span></div>
+          <div class="day-title">27-Min Scooty Return to Honnavar & Night AC Sleeper</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/vibhuthi_falls.jpg" alt="Kumta → Honnavar Bus Stand & Seabird AC Sleeper">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">11:00 – 22:00</span> <a class="chip-link" href="https://www.abhibus.com/bus_search/Honnavar/1594/Bengaluru/7/02-01-2027/O" target="_blank">Book Seabird AC (₹1,761/pp) ↗</a></div>
+                <div class="tl-title">Kumta → Honnavar Bus Stand & Seabird AC Sleeper</div>
+                <div class="tl-desc">Checkout 11:00, chill at Mirjan Fort, 27-min ride to Honnavar Bus Stand, return scooties by 19:30, board 22:00 Seabird AC Sleeper → Bengaluru 07:00 AM Jan 3.</div>
+              </div>
+            </div></div>
+        </div></div>
+    </section>
+    <section class="plan-panel " id="plan3">
+      <div class="plan-hero">
+        <span class="pbadge">YOUR TWO FAVORITE STAYS</span>
+        <h2>Plan 3 — TripThrill Bidara Pool Villa (2N) + Your Perfect Home 3BR Bungalow (2N)</h2>
+        <p class="psub">Combines your top villa pick & top 3BR duplex bungalow • Every ride & switch strictly ≤ 2 hrs</p>
+        <div class="pkpis">
+          <div class="pkpi gold"><div class="k">All-In Per Person (incl. ₹4.6k food)</div><div class="v">₹18,671</div><div class="k">₹1,12,026 for 6</div></div>
+          <div class="pkpi"><div class="k">Accommodation</div><div class="v">₹1,322/pp/day</div><div class="k">₹31,736 total</div></div>
+          <div class="pkpi"><div class="k">Night AC Buses</div><div class="v">₹2,811/pp</div><div class="k">₹16,866 total</div></div>
+          <div class="pkpi"><div class="k">3 Scooties + Fuel</div><div class="v">₹8,080</div><div class="k">Max leg: 117 min (≤ 2h)</div></div>
+          <div class="pkpi"><div class="k">Scuba + Kayak + Entry</div><div class="v">₹27,744</div><div class="k">Switch: Thu, Dec 31 (Honnavar → Karwar ~90m)</div></div>
+        </div>
+      </div>
+
+      <h3 class="sec-h">Your 2 Stays (1 Switch)</h3>
+      <div class="stays-row">
+        <div class="stay-card">
+          <div class="stay-photos"><img src="photos/ab_mur27_8_1.png" alt="TripThrill Bidara Homestay - Mudala Mane Villa (Honnavar)"><img src="photos/ab_mur27_8_2.png" alt="TripThrill Bidara Homestay - Mudala Mane Villa (Honnavar)"></div>
+          <div class="stay-info">
+            <div class="stay-role">BASE 1 • Dec 29 – Dec 31 (2 Nights)</div>
+            <div class="stay-name">TripThrill Bidara Homestay - Mudala Mane Villa (Honnavar)</div>
+            <div class="stay-meta">Coastal Villa with Outdoor Swimming Pool • <strong>₹20,256 total (₹1,688/pp/d)</strong></div>
+            <div class="stay-notes">Private pool farmhouse near Honnavar Mangrove Boardwalk. Caveat: no reviews yet, no AC/WiFi listed.</div>
+            <div class="stay-links"><a href="https://www.airbnb.co.in/rooms/665533379971953292?adults=6&check_in=2026-12-28&check_out=2027-01-02" target="_blank">Open Stay Listing ↗</a></div>
+          </div>
+        </div>
+        <div class="stay-card">
+          <div class="stay-photos"><img src="photos/ab_ank_21.jpg" alt="Your Perfect Home Away From Home (Karwar)"><img src="photos/ab_ank_21_2.jpg" alt="Your Perfect Home Away From Home (Karwar)"></div>
+          <div class="stay-info">
+            <div class="stay-role">BASE 2 • Dec 31 – Jan 2 (2 Nights)</div>
+            <div class="stay-name">Your Perfect Home Away From Home (Karwar)</div>
+            <div class="stay-meta">3BR Duplex Bungalow (Entire Home) • <strong>₹11,480 total (₹957/pp/d)</strong></div>
+            <div class="stay-notes">Spacious 3BR duplex bungalow in Karwar at just ₹957/pp/day.</div>
+            <div class="stay-links"><a href="https://www.airbnb.co.in/rooms/1373976782922608586" target="_blank">Open Stay Listing ↗</a></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sec-h">Chronological Visual Itinerary</h3>
+      <div class="days-grid">
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Mon, Dec 28 (Night)</span><span class="day-tag">TRANSIT</span></div>
+          <div class="day-title">Overnight AC Bus: Bengaluru → Honnavar</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">22:01</span> <a class="chip-link" href="https://www.abhibus.com/bus_search/Bengaluru/7/Honnavar/1594/28-12-2026/O" target="_blank">Book KSRTC Airavat (₹1,050/pp) ↗</a></div>
+                <div class="tl-title">KSRTC 2201BNGGKN Airavat Volvo AC</div>
+                <div class="tl-desc">Board Bengaluru 22:01 → arrive Honnavar 06:00 AM Dec 29.</div>
+              </div>
+            </div></div>
+        </div>
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Tue, Dec 29 (Day 1)</span><span class="day-tag">HONNAVAR</span></div>
+          <div class="day-title">Scooties, Pool Villa, Apsarakonda & Mangrove Kayaking</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/apsarakonda.jpg" alt="3-Scooty Pickup + Bidara Pool Villa + Apsarakonda Waterfalls">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">06:30 – 11:30</span> <a class="chip-link" href="https://sukuto.com/search/" target="_blank">Sukuto / WhizWheel Honnavar ↗</a></div>
+                <div class="tl-title">3-Scooty Pickup + Bidara Pool Villa + Apsarakonda Waterfalls</div>
+                <div class="tl-desc">Pick up 3 scooties at Honnavar Bus Stand, drop bags at Bidara Villa, ride 13 min to Apsarakonda Waterfalls.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/sharavati_kayak.jpg" alt="Sharavati Mangrove Boardwalk & Golden-Hour Kayaking">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">15:15 – 17:45</span> <span class="chip-info">5 min from Villa</span></div>
+                <div class="tl-title">Sharavati Mangrove Boardwalk & Golden-Hour Kayaking</div>
+                <div class="tl-desc">1-hour backwater kayaking (~₹350/pp, zero-alcohol policy).</div>
+              </div>
+            </div></div>
+        </div>
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Wed, Dec 30 (Day 2)</span><span class="day-tag">SCUBA & TEMPLE</span></div>
+          <div class="day-title">Netrani Island Scuba Diving & Murudeshwar</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/netrani_scuba.jpg" alt="Netrani Island Scuba Diving (07:30 AM Batch)">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">06:30 – 13:00</span> <span class="chip-info">34 min Ride</span></div>
+                <div class="tl-title">Netrani Island Scuba Diving (07:30 AM Batch)</div>
+                <div class="tl-desc">~₹3,499/pp all-in. Bring Govt ID with residential address.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/murudeshwar.jpg" alt="Murudeshwar Temple & Beach Sunset">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">13:30 – 18:00</span> <span class="chip-info">33 min Back to Villa</span></div>
+                <div class="tl-title">Murudeshwar Temple & Beach Sunset</div>
+                <div class="tl-desc">Relaxed evening at your Honnavar pool villa.</div>
+              </div>
+            </div></div>
+        </div>
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Thu, Dec 31 (Day 3)</span><span class="day-tag">SWITCH ≤ 2H + NYE</span></div>
+          <div class="day-title">Switch Honnavar → Karwar Duplex + Om Beach & Kudle NYE</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              <img class="stop-img" src="photos/ab_ank_21.jpg" alt="1 Hotel Switch: Honnavar → Your Perfect Home (Karwar)">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">09:30 – 11:30</span> <a class="chip-link" href="https://www.airbnb.co.in/rooms/1373976782922608586" target="_blank">~90 min NH-66 Ride (≤ 2h) ↗</a></div>
+                <div class="tl-title">1 Hotel Switch: Honnavar → Your Perfect Home (Karwar)</div>
+                <div class="tl-desc">Drop all 6 bags at the 3BR Duplex Bungalow before heading to Gokarna so NYE is bag-free.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/kudle_nye.jpg" alt="Om Beach / Namaste Cafe Sunset + Kudle Beach NYE Party">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">15:30 – 01:00</span> <span class="chip-info">76 min Ride (≤ 2h)</span></div>
+                <div class="tl-title">Om Beach / Namaste Cafe Sunset + Kudle Beach NYE Party</div>
+                <div class="tl-desc">Sunset drinks at Om Beach, then Kudle Beach bonfires, shacks & NYE fireworks. Designate sober riders or cab back to Karwar.</div>
+              </div>
+            </div></div>
+        </div>
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Fri, Jan 1 (Day 4)</span><span class="day-tag">YANA & VIBHUTHI</span></div>
+          <div class="day-title">Yana Caves & Vibhuthi Falls Jungle Day</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/vibhuthi_falls.jpg" alt="Yana Caves + Vibhuthi Falls">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">10:00 – 15:45</span> <span class="chip-info">117 min from Karwar (≤ 2h)</span></div>
+                <div class="tl-title">Yana Caves + Vibhuthi Falls</div>
+                <div class="tl-desc">Limestone spires at Yana + 21-min hop to Vibhuthi Falls natural swimming pools (avoid Mattalli Rd closure, exit forest before 16:30).</div>
+              </div>
+            </div></div>
+        </div>
+        <div class="day-card">
+          <div class="day-head"><span class="day-name">Sat, Jan 2 (Return)</span><span class="day-tag">RETURN</span></div>
+          <div class="day-title">Karwar → Honnavar Scooty Return & Night AC Sleeper</div>
+          <div class="tl-list">
+            <div class="tl-item">
+              <img class="stop-img" src="photos/spots/om_beach.jpg" alt="Return Scooties & Board Seabird AC Sleeper">
+              <div class="tl-body">
+                <div class="tl-top"><span class="time">17:30 – 22:00</span> <a class="chip-link" href="https://www.abhibus.com/bus_search/Honnavar/1594/Bengaluru/7/02-01-2027/O" target="_blank">Book Seabird AC (₹1,761/pp) ↗</a></div>
+                <div class="tl-title">Return Scooties & Board Seabird AC Sleeper</div>
+                <div class="tl-desc">Ride Karwar → Honnavar (~90 min, ≤ 2h), return 3 scooties by 19:30, board 22:00 Seabird AC Sleeper → Bengaluru 07:00 AM Jan 3.</div>
+              </div>
+            </div></div>
+        </div></div>
+    </section>
+
+  <div class="log-box">
+    <div class="lcard">
+      <h4>Night AC Buses (Honnavar)</h4>
+      <p><strong>Outbound (Dec 28):</strong> KSRTC 2201BNGGKN Airavat Volvo AC (22:01 → 06:00, ₹1,050/pp) — <a href="https://www.abhibus.com/bus_search/Bengaluru/7/Honnavar/1594/28-12-2026/O" target="_blank">AbhiBus</a></p>
+      <p><strong>Return (Jan 2):</strong> Seabird Tourists AC Sleeper 2+1 (22:00 → 07:00, ₹1,761/pp) — <a href="https://www.abhibus.com/bus_search/Honnavar/1594/Bengaluru/7/02-01-2027/O" target="_blank">AbhiBus</a></p>
+    </div>
+    <div class="lcard">
+      <h4>Single-Point Scooty Hub (Honnavar Bus Stand)</h4>
+      <p><strong>Sukuto:</strong> ₹500/day NYE rate (<a href="https://sukuto.com/search/" target="_blank">sukuto.com</a>) • <strong>G.K. WhizWheel:</strong> +91 86609 89586 (5.0★, 2 free helmets) • <strong>Veeru:</strong> +91 90199 00124 • <strong>Sky Ride:</strong> +91 90196 07322.</p>
+      <p>Bring original DL + Aadhaar; inspect brakes & film walkaround.</p>
+    </div>
+    <div class="lcard">
+      <h4>Scuba, Kayaking & NYE Rules</h4>
+      <p><strong>Netrani Scuba:</strong> ~₹3,499/pp (07:30 AM batch, Govt ID required).<br><strong>Kayaking:</strong> ~₹350/pp (strict zero-alcohol policy).<br><strong>Kudle NYE:</strong> Park scooties early; use sober riders or cab back.</p>
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.plan-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.target).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
